@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priyanisha S | BBA Student &amp; Aspiring Business Leader</title>
+<meta name="description" content="Personal portfolio of Priyanisha S, a Bachelor of Business Administration student — strategic thinker, communicator, and future entrepreneur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ===================== VARIABLES ===================== */
+:root{
+  --bg:#0F0F14;
+  --bg2:#171721;
+  --accent:#E8A0BF;
+  --accent2:#F4C2D7;
+  --accent3:#FFD6E7;
+  --text:#FFFFFF;
+  --text2:#D1D5DB;
+  --glass-bg: rgba(255,255,255,0.04);
+  --glass-border: rgba(232,160,191,0.22);
+  --gradient: linear-gradient(135deg, #E8A0BF 0%, #F4C2D7 50%, #FFD6E7 100%);
+  --shadow-glow: 0 0 40px rgba(232,160,191,0.18);
+  --ease: cubic-bezier(.16,1,.3,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text2);
+  font-family:'Inter',sans-serif;
+  font-weight:300;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+::selection{background:var(--accent);color:#0F0F14;}
+
+h1,h2,h3,h4{
+  font-family:'Playfair Display', serif;
+  color:var(--text);
+  font-weight:600;
+  letter-spacing:0.5px;
+}
+.eyebrow{
+  font-family:'Poppins', sans-serif;
+  font-size:0.8rem;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-weight:600;
+}
+.section-title{
+  font-size:clamp(2rem, 5vw, 3.2rem);
+  margin:0.4rem 0 1rem;
+}
+.gradient-text{
+  background:var(--gradient);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  color:transparent;
+}
+
+::-webkit-scrollbar{width:8px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:10px;}
+
+/* ===================== UTILITIES ===================== */
+.container{
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 6vw;
+}
+section{
+  position:relative;
+  padding:7rem 0;
+}
+.glass{
+  background:var(--glass-bg);
+  border:1px solid var(--glass-border);
+  border-radius:20px;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  box-shadow: var(--shadow-glow);
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.5s var(--ease);
+}
+.glass:hover{
+  transform: translateY(-6px);
+  border-color: rgba(255,214,231,0.5);
+  box-shadow: 0 0 50px rgba(244,194,215,0.28);
+}
+
+.reveal{
+  opacity:0;
+  transform: translateY(50px);
+  transition: opacity 1s var(--ease), transform 1s var(--ease);
+}
+.reveal.is-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Loading screen */
+#loader{
+  position:fixed; inset:0; background:var(--bg);
+  display:flex; align-items:center; justify-content:center;
+  z-index:9999;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+#loader.hidden{opacity:0; visibility:hidden;}
+.loader-mark{
+  font-family:'Playfair Display',serif;
+  font-size:2.4rem;
+  color:var(--accent);
+  letter-spacing:6px;
+  position:relative;
+}
+.loader-mark::after{
+  content:'';
+  position:absolute; bottom:-14px; left:0;
+  width:0%; height:2px; background:var(--gradient);
+  animation: loadbar 1.4s var(--ease) forwards;
+}
+@keyframes loadbar{ to{ width:100%; } }
+
+/* Floating particles */
+#particles{
+  position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden;
+}
+.particle{
+  position:absolute;
+  border-radius:50%;
+  background: var(--accent3);
+  opacity:0.18;
+  filter: blur(1px);
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp{
+  0%{ transform: translateY(0) translateX(0); opacity:0;}
+  10%{opacity:0.25;}
+  90%{opacity:0.2;}
+  100%{ transform: translateY(-110vh) translateX(40px); opacity:0;}
+}
+
+/* ===================== NAV ===================== */
+header{
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  padding:1.2rem 6vw;
+  display:flex; justify-content:space-between; align-items:center;
+  transition: background 0.4s ease, padding 0.4s ease, backdrop-filter .4s ease;
+}
+header.scrolled{
+  background: rgba(15,15,20,0.7);
+  backdrop-filter: blur(14px);
+  padding:0.8rem 6vw;
+  border-bottom:1px solid rgba(232,160,191,0.12);
+}
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;
+  letter-spacing:2px;
+  color:var(--text);
+}
+.logo span{color:var(--accent);}
+nav ul{
+  display:flex; gap:2.2rem; list-style:none;
+  font-family:'Poppins',sans-serif; font-size:0.85rem; letter-spacing:1px; text-transform:uppercase;
+}
+nav a{
+  position:relative; padding-bottom:4px; color:var(--text2);
+  transition:color .3s ease;
+}
+nav a::after{
+  content:''; position:absolute; left:0; bottom:0; height:1px; width:0;
+  background:var(--gradient); transition:width .35s var(--ease);
+}
+nav a:hover{color:var(--text);}
+nav a:hover::after{width:100%;}
+
+.nav-toggle{
+  display:none; flex-direction:column; gap:5px; cursor:pointer; z-index:1001;
+}
+.nav-toggle span{ width:24px; height:2px; background:var(--text); transition:.3s; }
+
+/* ===================== HERO ===================== */
+.hero{
+  min-height:100vh;
+  display:flex; align-items:center;
+  position:relative;
+  padding-top:6rem;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute; top:-30%; right:-15%;
+  width:60vw; height:60vw;
+  background: radial-gradient(circle, rgba(232,160,191,0.18), transparent 65%);
+  filter: blur(40px);
+  animation: drift 18s ease-in-out infinite alternate;
+  z-index:0;
+}
+.hero::after{
+  content:'';
+  position:absolute; bottom:-25%; left:-10%;
+  width:45vw; height:45vw;
+  background: radial-gradient(circle, rgba(244,194,215,0.13), transparent 65%);
+  filter: blur(40px);
+  animation: drift 22s ease-in-out infinite alternate-reverse;
+  z-index:0;
+}
+@keyframes drift{
+  0%{ transform: translate(0,0) scale(1); }
+  100%{ transform: translate(-6%, 8%) scale(1.15); }
+}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap:3rem;
+  align-items:center;
+  width:100%;
+  position:relative; z-index:2;
+}
+.hero-eyebrow{
+  display:flex; align-items:center; gap:0.8rem;
+  margin-bottom:1.2rem;
+}
+.hero-eyebrow .line{
+  width:50px; height:1px; background:var(--gradient);
+}
+.hero h1{
+  font-size:clamp(3rem, 8vw, 6rem);
+  line-height:1.05;
+  margin-bottom:0.6rem;
+}
+.hero h1 .first{
+  font-family:'Poppins',sans-serif; font-weight:300; font-size:0.35em;
+  display:block; letter-spacing:6px; color:var(--text2); text-transform:uppercase; margin-bottom:0.6rem;
+}
+.hero .role{
+  font-family:'Poppins',sans-serif; font-weight:500; font-size:1.15rem;
+  color:var(--text2); margin:1rem 0 1.2rem;
+}
+.hero .tagline{
+  font-family:'Poppins',sans-serif; font-size:0.95rem; letter-spacing:1px;
+  color:var(--accent2); margin-bottom:1.6rem;
+}
+.hero .statement{
+  font-size:1.05rem; max-width:520px; color:var(--text2); margin-bottom:2.4rem;
+  font-style:italic; font-family:'Playfair Display',serif; font-weight:500;
+}
+.hero-buttons{ display:flex; gap:1rem; flex-wrap:wrap; }
+.btn{
+  font-family:'Poppins',sans-serif; font-size:0.85rem; letter-spacing:1px; text-transform:uppercase;
+  padding:1rem 2.2rem; border-radius:50px; cursor:pointer; border:none;
+  display:inline-flex; align-items:center; gap:0.6rem;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.btn-primary{
+  background:var(--gradient); color:#1a1116; font-weight:600;
+  box-shadow:0 8px 30px rgba(232,160,191,0.3);
+}
+.btn-primary:hover{ transform:translateY(-4px); box-shadow:0 14px 40px rgba(244,194,215,0.45); }
+.btn-outline{
+  background:transparent; color:var(--text); border:1px solid var(--glass-border);
+  backdrop-filter:blur(10px);
+}
+.btn-outline:hover{ transform:translateY(-4px); border-color:var(--accent3); box-shadow:0 10px 30px rgba(232,160,191,0.18); }
+
+.hero-photo-wrap{
+  position:relative;
+  display:flex; align-items:center; justify-content:center;
+}
+.hero-photo-glow{
+  position:absolute; width:340px; height:340px; border-radius:50%;
+  background: radial-gradient(circle, rgba(255,214,231,0.35), transparent 70%);
+  filter: blur(30px);
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+@keyframes pulseGlow{
+  0%,100%{ transform:scale(1); opacity:0.8; }
+  50%{ transform:scale(1.12); opacity:1; }
+}
+.hero-photo{
+  position:relative; width:320px; height:380px; border-radius:24px;
+  overflow:hidden; border:1px solid var(--glass-border);
+  background: linear-gradient(160deg, rgba(232,160,191,0.25), rgba(23,23,33,0.4));
+  display:flex; align-items:center; justify-content:center;
+  box-shadow: var(--shadow-glow);
+}
+.hero-photo .placeholder-icon{
+  font-size:5rem; color: rgba(255,255,255,0.5);
+}
+.hero-photo-caption{
+  position:absolute; bottom:-18px; left:50%; transform:translateX(-50%);
+  background:var(--bg2); border:1px solid var(--glass-border);
+  padding:0.6rem 1.4rem; border-radius:50px;
+  font-family:'Poppins',sans-serif; font-size:0.75rem; letter-spacing:2px;
+  text-transform:uppercase; color:var(--accent2); white-space:nowrap;
+}
+.float-card{
+  position:absolute; padding:0.8rem 1.2rem; border-radius:14px;
+  font-family:'Poppins',sans-serif; font-size:0.8rem; font-weight:500; color:var(--text);
+  display:flex; align-items:center; gap:0.6rem;
+  animation: floatCard 6s ease-in-out infinite;
+}
+.float-card i{color:var(--accent3);}
+.fc1{ top:6%; left:-8%; animation-delay:0s; }
+.fc2{ bottom:14%; right:-10%; animation-delay:1.5s; }
+@keyframes floatCard{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-14px); }
+}
+
+.scroll-indicator{
+  position:absolute; bottom:2.2rem; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:0.6rem;
+  font-family:'Poppins',sans-serif; font-size:0.7rem; letter-spacing:3px;
+  text-transform:uppercase; color:var(--text2); z-index:2;
+}
+.scroll-indicator .dot-track{
+  width:1px; height:46px; background: rgba(232,160,191,0.25); position:relative; overflow:hidden;
+}
+.scroll-indicator .dot-track::after{
+  content:''; position:absolute; top:0; left:0; width:100%; height:14px;
+  background:var(--gradient); animation: scrollDot 2.4s ease-in-out infinite;
+}
+@keyframes scrollDot{
+  0%{ top:-20px; }
+  60%{ top:46px; }
+  100%{ top:46px; }
+}
+
+/* ===================== ABOUT ===================== */
+.about-grid{
+  display:grid; grid-template-columns: 1fr 1fr; gap:3rem; align-items:start;
+}
+.about-text p{ font-size:1.02rem; color:var(--text2); margin-bottom:1.2rem; }
+.highlight-grid{
+  display:grid; grid-template-columns: 1fr 1fr; gap:1.2rem;
+}
+.highlight-card{
+  padding:1.6rem; text-align:left;
+}
+.highlight-card i{ font-size:1.6rem; color:var(--accent); margin-bottom:0.8rem; display:block; }
+.highlight-card h4{ font-size:1.05rem; margin-bottom:0.3rem; font-family:'Poppins',sans-serif; }
+.highlight-card p{ font-size:0.85rem; color:var(--text2); }
+
+/* ===================== TIMELINE ===================== */
+.timeline{
+  position:relative; max-width:800px; margin:3rem auto 0; padding-left:2rem;
+}
+.timeline::before{
+  content:''; position:absolute; left:8px; top:0; bottom:0; width:2px;
+  background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+}
+.timeline-item{
+  position:relative; margin-bottom:2.6rem; padding:1.6rem 1.8rem;
+}
+.timeline-item::before{
+  content:''; position:absolute; left:-2.06rem; top:1.8rem; width:14px; height:14px;
+  border-radius:50%; background:var(--bg); border:2px solid var(--accent);
+  box-shadow:0 0 12px rgba(232,160,191,0.6);
+}
+.timeline-item .tag{
+  font-family:'Poppins',sans-serif; font-size:0.7rem; letter-spacing:2px; text-transform:uppercase;
+  color:var(--accent2); margin-bottom:0.4rem; display:inline-block;
+}
+.timeline-item h3{ font-size:1.3rem; margin-bottom:0.3rem; }
+.timeline-item p{ font-size:0.9rem; color:var(--text2); }
+
+/* ===================== INTERNSHIP ===================== */
+.internship-card{
+  padding:3rem; display:grid; grid-template-columns: 1fr 1fr; gap:3rem; align-items:center;
+}
+.internship-card .info .role-tag{
+  font-family:'Poppins',sans-serif; font-size:0.75rem; letter-spacing:3px; text-transform:uppercase;
+  color:var(--accent); margin-bottom:0.6rem; display:block;
+}
+.internship-card h3{ font-size:1.9rem; margin-bottom:0.3rem; }
+.internship-card .meta{
+  display:flex; gap:1.5rem; flex-wrap:wrap; margin:1rem 0 1.4rem;
+  font-family:'Poppins',sans-serif; font-size:0.8rem; color:var(--text2);
+}
+.internship-card .meta span{ display:flex; align-items:center; gap:0.4rem; }
+.internship-card .meta i{ color:var(--accent2); }
+.internship-card ul{ list-style:none; margin-bottom:1.2rem;}
+.internship-card ul li{
+  padding-left:1.6rem; position:relative; margin-bottom:0.5rem; font-size:0.9rem; color:var(--text2);
+}
+.internship-card ul li::before{
+  content:'\f00c'; font-family:'Font Awesome 6 Free'; font-weight:900;
+  position:absolute; left:0; color:var(--accent);
+  font-size:0.75rem; top:3px;
+}
+.skill-tags{ display:flex; flex-wrap:wrap; gap:0.6rem; }
+.skill-tag{
+  font-family:'Poppins',sans-serif; font-size:0.7rem; letter-spacing:1px; text-transform:uppercase;
+  padding:0.45rem 1rem; border-radius:50px; border:1px solid var(--glass-border);
+  color:var(--accent2);
+}
+.internship-card .quote-block{
+  padding:1.6rem; border-left:2px solid var(--accent); font-style:italic;
+  font-family:'Playfair Display',serif; font-size:0.95rem; color:var(--text);
+  background:rgba(255,214,231,0.04); border-radius:0 12px 12px 0;
+}
+.counters{ display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; text-align:center; }
+.counters .counter-card{ padding:1.6rem 0.8rem; }
+.counters .num{
+  font-family:'Playfair Display',serif; font-size:2.4rem; font-weight:700;
+  background:var(--gradient); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;color:transparent;
+}
+.counters .label{ font-family:'Poppins',sans-serif; font-size:0.7rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--text2); margin-top:0.4rem; }
+
+/* ===================== SKILLS ===================== */
+.skills-grid{
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:1.4rem;
+}
+.skill-card{ padding:1.6rem; }
+.skill-card-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem; }
+.skill-card-top i{ font-size:1.4rem; color:var(--accent); }
+.skill-card h4{ font-size:1rem; font-family:'Poppins',sans-serif; margin-bottom:0.7rem; }
+.progress-bar{ height:5px; border-radius:5px; background:rgba(255,255,255,0.08); overflow:hidden; }
+.progress-fill{
+  height:100%; border-radius:5px; background:var(--gradient); width:0%;
+  transition: width 1.4s var(--ease);
+}
+.skill-card.is-visible .progress-fill{ width: var(--level); }
+
+/* ===================== ACHIEVEMENTS ===================== */
+.ach-grid{
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:1.4rem;
+}
+.ach-card{ padding:1.8rem; position:relative; overflow:hidden; }
+.ach-card::before{
+  content:''; position:absolute; top:-40%; right:-40%; width:120px; height:120px;
+  background: radial-gradient(circle, rgba(255,214,231,0.25), transparent 70%);
+  border-radius:50%;
+}
+.ach-card i{ font-size:1.5rem; color:var(--accent2); margin-bottom:0.9rem; display:block; }
+.ach-card h4{ font-size:1.05rem; margin-bottom:0.4rem; font-family:'Poppins',sans-serif; }
+.ach-card p{ font-size:0.85rem; color:var(--text2); }
+
+/* ===================== VISION ===================== */
+.vision{
+  text-align:center; position:relative;
+}
+.vision-bg{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  pointer-events:none; opacity:0.07; font-size:14vw; font-family:'Playfair Display',serif;
+  white-space:nowrap; letter-spacing:10px; color:var(--accent);
+}
+.vision-content{ position:relative; z-index:1; max-width:780px; margin:0 auto; }
+.vision-content p{
+  font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(1.2rem,3vw,1.7rem);
+  color:var(--text); line-height:1.6;
+}
+.vision-icons{ display:flex; justify-content:center; gap:2.2rem; margin-top:2.4rem; flex-wrap:wrap; }
+.vision-icons div{ display:flex; flex-direction:column; align-items:center; gap:0.6rem; font-size:0.75rem; font-family:'Poppins',sans-serif; letter-spacing:1px; text-transform:uppercase; color:var(--text2); }
+.vision-icons i{ font-size:1.6rem; color:var(--accent); }
+
+/* ===================== PERSONAL INFO ===================== */
+.info-grid{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.2rem;
+}
+.info-card{ padding:1.6rem; text-align:center; }
+.info-card i{ font-size:1.4rem; color:var(--accent2); margin-bottom:0.7rem; display:block; }
+.info-card .label{ font-family:'Poppins',sans-serif; font-size:0.7rem; letter-spacing:2px; text-transform:uppercase; color:var(--text2); margin-bottom:0.4rem; }
+.info-card .value{ font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--text); }
+
+/* ===================== CONTACT ===================== */
+.contact-grid{
+  display:grid; grid-template-columns:1fr 1.2fr; gap:3rem;
+}
+.contact-info .item{
+  display:flex; align-items:flex-start; gap:1rem; margin-bottom:1.6rem;
+}
+.contact-info .item i{
+  width:46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:rgba(232,160,191,0.1); border:1px solid var(--glass-border); color:var(--accent); flex-shrink:0;
+}
+.contact-info .item h4{ font-family:'Poppins',sans-serif; font-size:0.85rem; letter-spacing:1px; text-transform:uppercase; color:var(--text2); margin-bottom:0.2rem; }
+.contact-info .item p{ font-size:1rem; color:var(--text); }
+.social-row{ display:flex; gap:0.9rem; margin-top:1.6rem; }
+.social-row a{
+  width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  border:1px solid var(--glass-border); color:var(--accent2); transition: all .35s var(--ease);
+}
+.social-row a:hover{ background:var(--gradient); color:#1a1116; transform:translateY(-4px); box-shadow:0 8px 24px rgba(232,160,191,0.35); }
+
+.contact-form{ padding:2.4rem; }
+.form-row{ display:flex; gap:1rem; }
+.form-group{ margin-bottom:1.2rem; flex:1; position:relative; }
+.form-group label{
+  display:block; font-family:'Poppins',sans-serif; font-size:0.75rem; letter-spacing:1.5px;
+  text-transform:uppercase; color:var(--text2); margin-bottom:0.5rem;
+}
+.form-group input, .form-group textarea{
+  width:100%; padding:0.9rem 1.1rem; border-radius:12px; border:1px solid var(--glass-border);
+  background:rgba(255,255,255,0.03); color:var(--text); font-family:'Inter',sans-serif; font-size:0.9rem;
+  outline:none; transition: border-color .3s ease, box-shadow .3s ease;
+}
+.form-group textarea{ resize:vertical; min-height:120px; }
+.form-group input:focus, .form-group textarea:focus{
+  border-color:var(--accent); box-shadow:0 0 0 3px rgba(232,160,191,0.15);
+}
+.form-msg{ font-family:'Poppins',sans-serif; font-size:0.85rem; color:var(--accent2); margin-top:0.8rem; min-height:1.2em; }
+
+/* ===================== FOOTER ===================== */
+footer{
+  padding:3.6rem 0 2rem; text-align:center; border-top:1px solid rgba(232,160,191,0.1);
+}
+footer .quote{
+  font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(1.1rem,2.5vw,1.5rem);
+  color:var(--text); margin-bottom:1.4rem;
+}
+footer .social-row{ justify-content:center; margin-bottom:1.6rem; }
+footer .copyright{ font-family:'Poppins',sans-serif; font-size:0.8rem; color:var(--text2); letter-spacing:1px; }
+.back-to-top{
+  margin-top:1.6rem; width:48px; height:48px; border-radius:50%; border:1px solid var(--glass-border);
+  display:flex; align-items:center; justify-content:center; color:var(--accent); cursor:pointer;
+  transition: all .35s var(--ease); margin-left:auto; margin-right:auto;
+}
+.back-to-top:hover{ background:var(--gradient); color:#1a1116; transform:translateY(-4px); }
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 980px){
+  .hero-grid{ grid-template-columns:1fr; text-align:center; }
+  .hero-photo-wrap{ order:-1; margin-bottom:1rem; }
+  .hero-eyebrow{ justify-content:center; }
+  .hero-buttons{ justify-content:center; }
+  .about-grid, .internship-card, .contact-grid{ grid-template-columns:1fr; }
+  .highlight-grid{ grid-template-columns:1fr 1fr; }
+  .counters{ grid-template-columns:repeat(3,1fr); }
+}
+@media (max-width: 760px){
+  nav ul{
+    position:fixed; top:0; right:-100%; height:100vh; width:70%;
+    background:var(--bg2); flex-direction:column; justify-content:center;
+    align-items:flex-start; padding:2rem 2.5rem; gap:1.6rem; transition:right .4s var(--ease);
+    border-left:1px solid var(--glass-border);
+  }
+  nav ul.open{ right:0; }
+  .nav-toggle{ display:flex; }
+  .form-row{ flex-direction:column; gap:0; }
+  .highlight-grid{ grid-template-columns:1fr; }
+  .counters{ grid-template-columns:1fr; gap:0.6rem;}
+  section{ padding:4.5rem 0; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+}
+
+/* Focus visibility */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+  outline:2px solid var(--accent3); outline-offset:3px;
+}
+.skip-link{
+  position:absolute; left:-999px; top:0; background:var(--accent); color:#0F0F14; padding:0.6rem 1rem; z-index:10000;
+}
+.skip-link:focus{ left:1rem; top:1rem; }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<!-- Loader -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-mark">PRIYANISHA&nbsp;S</div>
+</div>
+
+<!-- Particles -->
+<div id="particles" aria-hidden="true"></div>
+
+<!-- Header -->
+<header id="header">
+  <a href="#hero" class="logo">Priyanisha<span>.</span></a>
+  <nav>
+    <ul id="navMenu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#internship">Internship</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#vision">Vision</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="nav-toggle" id="navToggle" role="button" aria-label="Toggle navigation menu" tabindex="0">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div class="hero-text reveal">
+        <div class="hero-eyebrow">
+          <span class="line"></span>
+          <span class="eyebrow">Welcome to my world</span>
+        </div>
+        <h1>
+          <span class="first">Hello, I'm</span>
+          PRIYANISHA <span class="gradient-text">S</span>
+        </h1>
+        <p class="role">Bachelor of Business Administration (BBA) Student</p>
+        <p class="tagline">Aspiring Business Leader &nbsp;•&nbsp; Strategic Thinker &nbsp;•&nbsp; Future Entrepreneur</p>
+        <p class="statement">"Driven by curiosity, leadership, and a passion for business innovation, I aspire to create meaningful impact through management, strategy, and continuous learning."</p>
+        <div class="hero-buttons">
+          <a href="#" class="btn btn-primary" id="resumeBtn"><i class="fa-solid fa-download"></i> Download Resume</a>
+          <a href="#contact" class="btn btn-outline"><i class="fa-regular fa-paper-plane"></i> Contact Me</a>
+        </div>
+      </div>
+      <div class="hero-photo-wrap reveal">
+        <div class="hero-photo-glow"></div>
+        <div class="float-card fc1 glass"><i class="fa-solid fa-chart-line"></i> Strategic Thinking</div>
+        <div class="hero-photo">
+          <i class="fa-solid fa-user-tie placeholder-icon" aria-hidden="true"></i>
+        </div>
+        <div class="float-card fc2 glass"><i class="fa-solid fa-lightbulb"></i> Future Entrepreneur</div>
+        <div class="hero-photo-caption">Priyanisha S &mdash; BBA Student</div>
+      </div>
+    </div>
+    <div class="scroll-indicator" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="dot-track"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">Get to know me</span>
+        <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text glass reveal" style="padding:2.4rem;">
+          <p>I am a dedicated and enthusiastic Bachelor of Business Administration student with a strong interest in business management, marketing, entrepreneurship, and organizational growth.</p>
+          <p>I believe in continuous learning, effective communication, and collaborative problem-solving. I am passionate about developing leadership skills, building meaningful professional relationships, and contributing innovative ideas that create value and positive impact.</p>
+        </div>
+        <div class="highlight-grid reveal">
+          <div class="highlight-card glass"><i class="fa-solid fa-crown"></i><h4>Leadership Mindset</h4><p>Guiding teams with clarity and confidence.</p></div>
+          <div class="highlight-card glass"><i class="fa-solid fa-chess-knight"></i><h4>Strategic Thinking</h4><p>Approaching challenges with structured insight.</p></div>
+          <div class="highlight-card glass"><i class="fa-solid fa-comments"></i><h4>Communication Excellence</h4><p>Conveying ideas with clarity and impact.</p></div>
+          <div class="highlight-card glass"><i class="fa-solid fa-book-open"></i><h4>Continuous Learning</h4><p>Growing through curiosity every day.</p></div>
+          <div class="highlight-card glass"><i class="fa-solid fa-people-group"></i><h4>Team Collaboration</h4><p>Working together toward shared goals.</p></div>
+          <div class="highlight-card glass"><i class="fa-solid fa-arrow-trend-up"></i><h4>Professional Growth</h4><p>Building skills for a future in leadership.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" style="background:var(--bg2);">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">My academic path</span>
+        <h2 class="section-title">Education <span class="gradient-text">Journey</span></h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item glass reveal">
+          <span class="tag"><i class="fa-solid fa-graduation-cap"></i> Currently Pursuing &mdash; 2nd Year</span>
+          <h3>Bachelor of Business Administration (BBA)</h3>
+          <p>Sangamam Arts and Science College</p>
+        </div>
+        <div class="timeline-item glass reveal">
+          <span class="tag"><i class="fa-solid fa-school"></i> 12th Standard</span>
+          <h3>Higher Secondary Education</h3>
+          <p>Sri P. Muthaiyar Higher Secondary School</p>
+        </div>
+        <div class="timeline-item glass reveal">
+          <span class="tag"><i class="fa-solid fa-school"></i> 10th Standard</span>
+          <h3>Secondary Education</h3>
+          <p>Sri P. Muthaiyar Higher Secondary School</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERNSHIP -->
+  <section id="internship">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">Hands-on experience</span>
+        <h2 class="section-title">Internship <span class="gradient-text">Experience</span></h2>
+      </div>
+      <div class="internship-card glass reveal">
+        <div class="info">
+          <span class="role-tag">Featured Internship</span>
+          <h3>Digital Marketing Intern</h3>
+          <div class="meta">
+            <span><i class="fa-solid fa-building"></i> Blast Out Solutions</span>
+            <span><i class="fa-solid fa-clock"></i> 15 Days</span>
+            <span><i class="fa-solid fa-calendar"></i> June 2026</span>
+          </div>
+          <ul>
+            <li>Assisted in digital marketing campaigns and promotional activities.</li>
+            <li>Learned social media marketing and online branding strategies.</li>
+            <li>Supported content creation and audience engagement initiatives.</li>
+            <li>Observed campaign planning and performance evaluation processes.</li>
+            <li>Gained exposure to modern digital marketing tools and techniques.</li>
+            <li>Enhanced professional communication and teamwork skills.</li>
+          </ul>
+          <div class="skill-tags">
+            <span class="skill-tag">Digital Marketing</span>
+            <span class="skill-tag">Social Media Marketing</span>
+            <span class="skill-tag">Content Creation</span>
+            <span class="skill-tag">Brand Promotion</span>
+            <span class="skill-tag">Marketing Communication</span>
+            <span class="skill-tag">Business Communication</span>
+            <span class="skill-tag">Team Collaboration</span>
+          </div>
+        </div>
+        <div class="extra">
+          <div class="quote-block">"Successfully completed a 15-day Digital Marketing Internship at Blast Out Solutions in June 2026, gaining practical experience in marketing strategy, content promotion, social media engagement, and professional business communication."</div>
+          <div class="counters" style="margin-top:1.6rem;">
+            <div class="counter-card glass"><div class="num" data-count="15">0</div><div class="label">Days</div></div>
+            <div class="counter-card glass"><div class="num" data-count="7">0</div><div class="label">Skills Gained</div></div>
+            <div class="counter-card glass"><div class="num" data-count="6">0</div><div class="label">Key Tasks</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" style="background:var(--bg2);">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">What I bring</span>
+        <h2 class="section-title">Core <span class="gradient-text">Skills</span></h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card glass reveal" style="--level:92%"><div class="skill-card-top"><i class="fa-solid fa-comments"></i></div><h4>Business Communication</h4><div class="progress-bar"><div class="progress-fill"></div></div></div>
+        <div class="skill-card glass reveal" style="--level:88%"><div class="skill-card-top"><i class="fa-solid fa-crown"></i></div><h4>Leadership</h4><div class="progress-bar"><div class="progress-fill"></div></div></div>
+        <div class="skill-card glass reveal" style="--level:85%"><div class="skill-card-top"><i class="fa-solid fa-people-group"></i></div><h4>Team Management</h4><div class="progress-bar"><div class="progress-fill"></div></div></div>
+        <div class="skill-card glass reveal" style="--level:90%"><div class="skill-card-top"><i class="fa-solid fa-chess-knight"></i></div><h4>Strategic Thinking</h4><div class="progress-bar"><div class="progress-fill"></div></div></div>
+        <div class="skill-card glass reveal" style="--level:87%"><div class="skill-card-top"><i class="fa-solid fa-puzzle-piece"></i></div><h4>Problem Solving</h4><div class="progress-bar"><div class="progress-fill"></div></div></div>
+        <div class="skill-card glass reveal" style="--level:86%"><div class="skill-card-top"><i class="fa-solid fa-scale-balanced"></i></div><h4>Decision Making</h4><div class="progress-bar"><div class="progress-fill"></div></div></div>
+        <div class="skill-card glass reveal" style="--level:89%"><div class="skill-card-top"><i class="fa-solid fa-hourglass-half"></i></div><h4>Time Management</h4><div class="progress-bar"><div class="progress-fill"></div></div></div>
+        <div class="skill-card glass reveal" style="--level:91%"><div class="skill-card-top"><i class="fa-solid fa-display"></i></div><h4>Presentation Skills</h4><div class="progress-bar"><div class="progress-fill"></div></div></div>
+        <div class="skill-card glass reveal" style="--level:93%"><div class="skill-card-top"><i class="fa-solid fa-file-word"></i></div><h4>Microsoft Office Suite</h4><div class="progress-bar"><div class="progress-fill"></div></div></div>
+        <div class="skill-card glass reveal" style="--level:84%"><div class="skill-card-top"><i class="fa-solid fa-bullhorn"></i></div><h4>Digital Marketing</h4><div class="progress-bar"><div class="progress-fill"></div></div></div>
+        <div class="skill-card glass reveal" style="--level:83%"><div class="skill-card-top"><i class="fa-solid fa-share-nodes"></i></div><h4>Social Media Marketing</h4><div class="progress-bar"><div class="progress-fill"></div></div></div>
+        <div class="skill-card glass reveal" style="--level:85%"><div class="skill-card-top"><i class="fa-solid fa-pen-nib"></i></div><h4>Content Creation</h4><div class="progress-bar"><div class="progress-fill"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">Milestones along the way</span>
+        <h2 class="section-title">Achievements &amp; <span class="gradient-text">Activities</span></h2>
+      </div>
+      <div class="ach-grid">
+        <div class="ach-card glass reveal"><i class="fa-solid fa-diagram-project"></i><h4>Academic Projects</h4><p>Completed coursework projects exploring business concepts and applications.</p></div>
+        <div class="ach-card glass reveal"><i class="fa-solid fa-chalkboard-user"></i><h4>College Presentations</h4><p>Delivered presentations to peers and faculty on key business topics.</p></div>
+        <div class="ach-card glass reveal"><i class="fa-solid fa-briefcase"></i><h4>Business Case Studies</h4><p>Analyzed real-world business scenarios to build strategic understanding.</p></div>
+        <div class="ach-card glass reveal"><i class="fa-solid fa-person-chalkboard"></i><h4>Seminar Participation</h4><p>Actively engaged in seminars to broaden industry knowledge.</p></div>
+        <div class="ach-card glass reveal"><i class="fa-solid fa-users-gear"></i><h4>Team Leadership Activities</h4><p>Led peer groups through collaborative academic tasks.</p></div>
+        <div class="ach-card glass reveal"><i class="fa-solid fa-calendar-check"></i><h4>Event Coordination</h4><p>Helped organize and coordinate college events and activities.</p></div>
+        <div class="ach-card glass reveal"><i class="fa-solid fa-hand-holding-heart"></i><h4>Volunteer Activities</h4><p>Contributed time to community-oriented initiatives.</p></div>
+        <div class="ach-card glass reveal"><i class="fa-solid fa-laptop-code"></i><h4>Skill Development Workshops</h4><p>Attended workshops to strengthen professional skill sets.</p></div>
+        <div class="ach-card glass reveal"><i class="fa-solid fa-award"></i><h4>Internship Completion</h4><p>Successfully completed a Digital Marketing internship at Blast Out Solutions.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISION -->
+  <section id="vision" class="vision" style="background:var(--bg2);">
+    <div class="vision-bg" aria-hidden="true">VISION</div>
+    <div class="container vision-content reveal">
+      <span class="eyebrow">Looking ahead</span>
+      <h2 class="section-title">Career <span class="gradient-text">Vision</span></h2>
+      <p>"My vision is to become a dynamic business professional who contributes to organizational success through innovation, strategic thinking, leadership, and ethical decision-making. I aspire to build a meaningful career that creates value for organizations, communities, and future generations."</p>
+      <div class="vision-icons">
+        <div><i class="fa-solid fa-rocket"></i> Innovation</div>
+        <div><i class="fa-solid fa-chess-knight"></i> Strategy</div>
+        <div><i class="fa-solid fa-crown"></i> Leadership</div>
+        <div><i class="fa-solid fa-scale-balanced"></i> Ethics</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSONAL INFO -->
+  <section id="personal">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">A little more about me</span>
+        <h2 class="section-title">Personal <span class="gradient-text">Information</span></h2>
+      </div>
+      <div class="info-grid">
+        <div class="info-card glass reveal"><i class="fa-solid fa-user"></i><div class="label">Name</div><div class="value">Priyanisha S</div></div>
+        <div class="info-card glass reveal"><i class="fa-solid fa-cake-candles"></i><div class="label">Date of Birth</div><div class="value">15 October 2006</div></div>
+        <div class="info-card glass reveal"><i class="fa-solid fa-graduation-cap"></i><div class="label">Current Qualification</div><div class="value">BBA</div></div>
+        <div class="info-card glass reveal"><i class="fa-solid fa-user-graduate"></i><div class="label">Status</div><div class="value">Undergraduate Student</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="background:var(--bg2);">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">Let's connect</span>
+        <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <div class="item">
+            <i class="fa-solid fa-phone"></i>
+            <div><h4>Phone</h4><p>9360916304</p></div>
+          </div>
+          <div class="item">
+            <i class="fa-solid fa-envelope"></i>
+            <div><h4>Email</h4><p>priyanisha9770@gmail.com</p></div>
+          </div>
+          <div class="item">
+            <i class="fa-solid fa-location-dot"></i>
+            <div><h4>Location</h4><p>Maligamedu, Panruti, Cuddalore, Tamil Nadu, India</p></div>
+          </div>
+          <div class="hero-buttons" style="margin-top:1.6rem;">
+            <a href="mailto:priyanisha9770@gmail.com" class="btn btn-primary"><i class="fa-solid fa-envelope"></i> Email Me</a>
+            <a href="tel:9360916304" class="btn btn-outline"><i class="fa-solid fa-phone"></i> Call Me</a>
+          </div>
+          <div class="social-row">
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          </div>
+        </div>
+        <form class="contact-form glass reveal" id="contactForm">
+          <div class="form-row">
+            <div class="form-group"><label for="name">Name</label><input type="text" id="name" name="name" required></div>
+            <div class="form-group"><label for="email">Email</label><input type="email" id="email" name="email" required></div>
+          </div>
+          <div class="form-group"><label for="subject">Subject</label><input type="text" id="subject" name="subject"></div>
+          <div class="form-group"><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+          <button type="submit" class="btn btn-primary"><i class="fa-regular fa-paper-plane"></i> Send Message</button>
+          <p class="form-msg" id="formMsg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p class="quote">"Building the future through leadership, learning, and innovation."</p>
+    <div class="social-row">
+      <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    </div>
+    <p class="copyright">&copy; 2026 Priyanisha S. All rights reserved.</p>
+    <div class="back-to-top" id="backToTop" role="button" aria-label="Back to top" tabindex="0"><i class="fa-solid fa-arrow-up"></i></div>
+  </div>
+</footer>
+
+<script>
+// Loader
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('hidden'), 700);
+});
+
+// Header scroll state
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Mobile nav toggle
+const navToggle = document.getElementById('navToggle');
+const navMenu = document.getElementById('navMenu');
+function toggleNav(){
+  navMenu.classList.toggle('open');
+  navToggle.classList.toggle('open');
+}
+navToggle.addEventListener('click', toggleNav);
+navToggle.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggleNav(); }});
+navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navMenu.classList.remove('open')));
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el => revealObserver.observe(el));
+
+// Animated counters
+const counters = document.querySelectorAll('.counter-card .num');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      const el = entry.target;
+      const target = parseInt(el.dataset.count, 10);
+      let current = 0;
+      const step = Math.max(1, Math.ceil(target / 40));
+      const tick = () => {
+        current += step;
+        if(current >= target){ el.textContent = target; return; }
+        el.textContent = current;
+        requestAnimationFrame(tick);
+      };
+      tick();
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => counterObserver.observe(c));
+
+// Floating particles
+const particleContainer = document.getElementById('particles');
+const particleCount = window.innerWidth < 760 ? 14 : 28;
+for(let i=0;i<particleCount;i++){
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = Math.random()*6+3;
+  p.style.width = size+'px';
+  p.style.height = size+'px';
+  p.style.left = Math.random()*100+'vw';
+  p.style.bottom = '-10px';
+  p.style.animationDuration = (Math.random()*14+10)+'s';
+  p.style.animationDelay = (Math.random()*14)+'s';
+  particleContainer.appendChild(p);
+}
+
+// Resume download (generates a simple text resume on the fly)
+document.getElementById('resumeBtn').addEventListener('click', (e) => {
+  e.preventDefault();
+  const content = `PRIYANISHA S
+Bachelor of Business Administration (BBA) Student
+
+Phone: 9360916304
+Email: priyanisha9770@gmail.com
+Location: Maligamedu, Panruti, Cuddalore, Tamil Nadu, India
+
+PROFILE
+Dedicated BBA student with interests in business management, marketing,
+entrepreneurship and organizational growth.
+
+EDUCATION
+- BBA, Sangamam Arts and Science College (Currently Pursuing - 2nd Year)
+- Higher Secondary Education, Sri P. Muthaiyar Higher Secondary School
+- Secondary Education, Sri P. Muthaiyar Higher Secondary School
+
+INTERNSHIP
+Digital Marketing Intern, Blast Out Solutions (15 Days, June 2026)
+
+SKILLS
+Business Communication, Leadership, Team Management, Strategic Thinking,
+Problem Solving, Decision Making, Time Management, Presentation Skills,
+Microsoft Office Suite, Digital Marketing, Social Media Marketing, Content Creation`;
+  const blob = new Blob([content], {type:'text/plain'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'Priyanisha_S_Resume.txt';
+  link.click();
+});
+
+// Contact form (front-end only)
+document.getElementById('contactForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  document.getElementById('formMsg').textContent = "Thank you! Your message has been noted. I'll get back to you soon.";
+  e.target.reset();
+});
+
+// Back to top
+const backToTop = document.getElementById('backToTop');
+function scrollTop(){ window.scrollTo({top:0, behavior:'smooth'}); }
+backToTop.addEventListener('click', scrollTop);
+backToTop.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); scrollTop(); }});
+</script>
+</body>
+</html>
